@@ -157,6 +157,12 @@ class SudokuTable():
         cell_00.solve()
         self.print_the_game_table()
 
+    def solve_the_sudoku_game2(self):
+        cell_00 = self.get_cell_ij(0,0) 
+        cell_00.solve()
+        self.print_the_game_table()
+        return "Success!"
+
 if __name__ == '__main__':
     initial_conditions = [[8,0,2,0,5,0,7,0,1],
                           [0,0,7,0,8,2,4,6,0],
@@ -168,4 +174,4 @@ if __name__ == '__main__':
                           [0,9,5,6,1,0,3,0,0],
                           [3,0,8,0,9,0,6,0,7]]
     sudoku_table = SudokuTable(initial_conditions)
-    sudoku_table.solve_the_sudoku_game()
+    sudoku_table.solve_the_sudoku_game2()
