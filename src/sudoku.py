@@ -152,6 +152,15 @@ class SudokuTable():
                 line = line + " " + str(cell_ij.value)
             print(line)
     
+    def get_result_of_the_game_table(self):
+        result = ""
+        for j in range(len(self.game_table)):
+            for i in range(len(self.game_table)):
+                cell_ij = self.get_cell_ij(i,j)
+                result = result + " " + str(cell_ij.value)
+            result += "\n"
+        return result
+    
     def solve_the_sudoku_game(self):
         cell_00 = self.get_cell_ij(0,0) 
         cell_00.solve()
@@ -160,7 +169,7 @@ class SudokuTable():
     def solve_the_sudoku_game2(self):
         cell_00 = self.get_cell_ij(0,0) 
         cell_00.solve()
-        self.print_the_game_table()
+        return self.get_result_of_the_game_table()
         return "Success!"
 
 if __name__ == '__main__':

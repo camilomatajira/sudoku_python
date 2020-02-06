@@ -1,5 +1,8 @@
 from flask import Flask
-from sudoku import SudokuTable
+try:    
+    from sudoku import SudokuTable
+except:
+    pass
 from flask import request
 
 app = Flask(__name__)
@@ -25,4 +28,7 @@ def postJsonHandler():
     return 'JSON posted'
     
 if __name__ == "__main__":
-    app.run(host='0.0.0.0')
+    import sys
+    sys.path.append('../src/')
+    from sudoku import SudokuTable
+    app.run(host='127.0.0.1')
