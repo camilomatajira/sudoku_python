@@ -1,9 +1,11 @@
-FROM ubuntu:19.04 
-RUN apt-get update && apt-get install -y supervisor python3 nginx python3-flask uwsgi-plugin-python3
+#FROM ubuntu:19.04 
+FROM debian:buster
+RUN apt-get update && apt-get install -y supervisor python3 nginx python3-flask uwsgi-plugin-python3 && rm -f /etc/nginx/sites-enabled/default
 
 ENV PATH=${PATH}:/app
-COPY flask/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-COPY flask/nginx_vhost.conf /etc/nginx/sites-enabled/nginx_vhost.conf
+COPY flask/supervisor/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+COPY flask/nginx/nginx_vhost.conf /etc/nginx/sites-enabled/nginx_vhost.conf
+COPY flask/flask_uwsgi/ /app/
 COPY src/ /app/
 
 CMD ["/usr/bin/supervisord"]
