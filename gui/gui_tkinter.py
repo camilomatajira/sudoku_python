@@ -16,7 +16,20 @@ class SudokuGui():
         button = tk.Button(self.root, text="Solve sudoku", bg="blue", fg="white", command= my_command)
         button.grid(column=0, row= 10, columnspan=9)
 
+        self.launch_backend_application()
+
         self.root.mainloop()
+
+    def launch_backend_application(self):
+        import sys
+        from threading import Thread
+        sys.path.append('../flask/flask_uwsgi')
+
+        import myproject as backend
+        thread = Thread(target = backend.run_app_for_graphical_interface)
+        thread.start()
+        #thread.join()
+        print("thread finished...exiting")
 
 class GuiCell(tk.Entry):
     def __init__(self, root, row, column, default = 0, width = 3):
