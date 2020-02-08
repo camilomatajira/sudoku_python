@@ -72,6 +72,12 @@ class Cell:
     def is_this_value_feasible_for_row_column_and_square(self,value):
         return self.table.is_this_value_feasible_for_column_i(value, self.i) and self.table.is_this_value_feasible_for_row_j(value, self.j) and self.table.is_this_value_feasible_for_square_ij(value, self.i, self.j)
 
+    def fixed_cell_is_this_value_feasible_for_row_column_and_square(self):
+        value = self.value
+        self.value = Cell.UNDEFINED_VALUE
+        value_is_feasible = self.table.is_this_value_feasible_for_column_i(value, self.i) and self.table.is_this_value_feasible_for_row_j(value, self.j) and self.table.is_this_value_feasible_for_square_ij(value, self.i, self.j)
+        self.value = value
+        return value_is_feasible
     def set_next_feasible_value(self):
         if self.is_fixed:
             return
@@ -97,7 +103,11 @@ class Cell:
     def __solve_fixed_cell(self):
         if self.i == Cell.MAX_I and self.j == Cell.MAX_J:
             return
-        self.next_cell.solve()
+        if self.fixed_cell_is_this_value_feasible_for_row_column_and_square():
+            self.next_cell.solve()
+        else:
+            text = "{0} ({1} {2})".format(self.value,self.i,self.j)
+            raise RuntimeError(text)
 
     def initilize_possible_values(self):
         self.value = Cell.UNDEFINED_VALUE

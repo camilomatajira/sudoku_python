@@ -420,5 +420,31 @@ class TestCell(unittest.TestCase):
         self.assertEqual(cell_88.value, 1)
 
 
+    def test_solve_2(self):
+        unsolvable_test_escenario = [[1,1,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0]]
+        sudoku_table = SudokuTable(unsolvable_test_escenario)
+        with self.assertRaises(RuntimeError):
+            sudoku_table.solve_the_sudoku_game()
+
+    def test_solve_3(self):
+        solvable_test_escenario = [[1,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0],
+                           [0,0,0,0,0,0,0,0,0]]
+        sudoku_table = SudokuTable(solvable_test_escenario)
+        sudoku_table.solve_the_sudoku_game()
 if __name__ == '__main__':
     unittest.main()
