@@ -3,6 +3,7 @@ import tkinter as tk
 class SudokuGui():
     def __init__(self):
         self.root= tk.Tk()
+        self.backend_url = "http://127.0.0.1:5000/postjson"
         
         label_text = tk.Label(self.root, text="Sudoku solver application", fg="black", bg="red", anchor="w")
         label_text.grid(column=0, row= 0, columnspan=9)      
@@ -11,14 +12,54 @@ class SudokuGui():
             for j in range(0,9):
                 new_cell = GuiCell(self.root,j,i)
                 self.input_fields.append(new_cell)
-        def my_command():
-            pass
-        button = tk.Button(self.root, text="Solve sudoku", bg="blue", fg="white", command= my_command)
+        button = tk.Button(self.root, text="Solve sudoku", bg="blue", fg="white", command= self.solve_the_game)
         button.grid(column=0, row= 10, columnspan=9)
 
         self.launch_backend_application()
-
         self.root.mainloop()
+
+    def solve_the_game(self):
+
+        def get_the_users_inputs(self):
+            result = ""
+            for i in self.input_fields:
+                if i.row == 8 and i.column == 8:
+                    result += i.get()
+                elif i.row == 8:
+                    result += i.get()+";"
+                else:
+                    result += i.get()+","
+            return result
+
+        def send_users_inputs_to_the_api(self, user_inputs):
+            import requests
+            response = requests.post(self.backend_url, json={"key1":user_inputs})
+            return response
+            #>>> r.status_code
+
+        def update_the_gui_with_the_result_of_the_api(self, response):
+            def clean_the_response(response):
+                response_text = response.text
+                text_without_whitespace = response_text.strip().replace(" ","")
+                text_without_whitespace_nor_new_lines = text_without_whitespace.replace("\n","")
+                return text_without_whitespace_nor_new_lines
+            
+            def update_the_gui(self, response_text):
+                for number, cell in zip(response_text, self.input_fields):
+                    print(number)
+                    print(cell.row, cell.column)
+                    cell.delete(0)
+                    cell.insert(0,number)
+
+            cleaned_response = clean_the_response(response)
+            update_the_gui(self, cleaned_response)
+            
+        users_inputs = get_the_users_inputs(self)
+        result = send_users_inputs_to_the_api(self, users_inputs)
+        update_the_gui_with_the_result_of_the_api(self, result)
+        print(result)
+        print(result.text)
+        print("please solve the game")
 
     def launch_backend_application(self):
         import sys

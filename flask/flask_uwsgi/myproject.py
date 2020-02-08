@@ -9,6 +9,12 @@ app = Flask(__name__)
 
 @app.route("/postjson", methods = ['POST'])
 def postJsonHandler():
+    from flask import Flask
+    try:    
+        from sudoku import SudokuTable
+    except:
+        pass
+    from flask import request
     print (request.is_json)
     content = request.get_json()
     for k, v in content.items():
@@ -26,9 +32,17 @@ def postJsonHandler():
     result = sudoku_table.solve_the_sudoku_game2()
     return result
     return 'JSON posted'
-    
-if __name__ == "__main__":
-    import sys
-    sys.path.append('../src/')
+
+def run_app_for_graphical_interface():
+    import sys,os
+    from pathlib import Path 
+    current_path = Path(os.path.realpath(__file__))
+    root_dir = current_path.parent.parent.parent
+    root_dir_src = str(root_dir) + "/src/"
+    sys.path.append(root_dir_src)
+
     from sudoku import SudokuTable
     app.run(host='127.0.0.1')
+
+if __name__ == "__main__":
+    run_app_for_graphical_interface()
