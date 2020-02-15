@@ -2,24 +2,36 @@ import tkinter as tk
 from tkinter import messagebox as mb
 
 class SudokuGui():
-    def __init__(self):
-        self.root= tk.Tk()
-        self.backend_url = "http://127.0.0.1:5000/postjson"
-        
-        label_text = tk.Label(self.root, text="Sudoku solver application", fg="black", bg="red", anchor="w")
-        label_text.grid(column=0, row= 0, columnspan=9)      
-        self.input_fields = []
-        for i in range(0,9):
-            for j in range(0,9):
-                new_cell = GuiCell(self.root,j,i)
-                self.input_fields.append(new_cell)
-        button_solve = tk.Button(self.root, text="Solve sudoku", bg="blue", fg="white", command= self.solve_the_game)
-        button_solve.grid(column=0, row= 10, columnspan=9)
-        button_clean = tk.Button(self.root, text="Clean board", bg="blue", fg="white", command= self.clean_the_board)
-        button_clean.grid(column=0, row= 11, columnspan=9)
+    backend_url = "http://127.0.0.1:5000/postjson"
 
-        self.launch_backend_application()
-        self.root.mainloop()
+    def __init__(self):
+
+        def initialize_window():
+            self.root= tk.Tk()
+            label_text = tk.Label(self.root, text="Sudoku solver application", fg="black", bg="red", anchor="w")
+            label_text.grid(column=0, row= 0, columnspan=9)      
+
+        def initialize_input_fields():
+            self.input_fields = []
+            for i in range(0,9):
+                for j in range(0,9):
+                    new_cell = GuiCell(self.root,j,i)
+                    self.input_fields.append(new_cell)
+
+        def initialize_buttons():
+            button_solve = tk.Button(self.root, text="Solve sudoku", bg="blue", fg="white", command= self.solve_the_game)
+            button_solve.grid(column=0, row= 10, columnspan=9)
+            button_clean = tk.Button(self.root, text="Clean board", bg="blue", fg="white", command= self.clean_the_board)
+            button_clean.grid(column=0, row= 11, columnspan=9)
+
+        def launch_the_gui_and_backend():
+            self.launch_backend_application()
+            self.root.mainloop()
+
+        initialize_window()
+        initialize_input_fields()
+        initialize_buttons()
+        launch_the_gui_and_backend()
 
     def solve_the_game(self):
 
@@ -38,7 +50,6 @@ class SudokuGui():
             import requests
             response = requests.post(self.backend_url, json={"key1":user_inputs})
             return response
-            #>>> r.status_code
 
         def update_the_gui_with_the_result_of_the_api(self, response):
 
@@ -71,9 +82,6 @@ class SudokuGui():
         users_inputs = get_the_users_inputs(self)
         result = send_users_inputs_to_the_api(self, users_inputs)
         update_the_gui_with_the_result_of_the_api(self, result)
-        print(result)
-        print(result.text)
-        print("please solve the game")
 
     def clean_the_board(self):
         result = ""
