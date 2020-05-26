@@ -11,10 +11,6 @@ Practice:
 3. Create a simple Tkinter GUI.
 3. Write clean code using Bob Martin's philosophy: self-documentary code, no commenting, etc.
 
-## Getting Started
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
-
 ## Prerequisites
 Python 3.82
 Flask  1.1.2 (not necesarily the latest)
