@@ -1,4 +1,8 @@
 # Python Sudoku Solver with Tkinter 
+
+![alt text](.img/sudoku1.png "Fill your sudoku")
+![alt text](.img/sudoku2.png "Click solve!")
+
 ## Objective
 
 Practice:
@@ -25,9 +29,9 @@ pip3 install flask==1.1.2
 Or
 ```
 sudo apt-get update && sudo apt-get install python3-flask
+```
 
 ## Running
-
 ```
 python3 ./src/guit_tkinter.py
 
