@@ -2,17 +2,17 @@ import sudoku
 
 class Cell:
 
-    POSSIBLE_VALUES = [1,2,3,4,5,6,7,8,9]
+    POSSIBLE_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9]
     UNDEFINED_VALUE = 0
-    MAX_I = 8 
-    MAX_J = 8 
-    MIN_I = 0 
-    MIN_J = 0 
+    MAX_I = 8
+    MAX_J = 8
+    MIN_I = 0
+    MIN_J = 0
 
-    def __init__(self, i, j, table = "optional"):
+    def __init__(self, i, j, table="optional"):
         if i > Cell.MAX_I or j > Cell.MAX_J or not isinstance(i, int) or not isinstance(j, int):
-           raise Exception()
-           
+            raise Exception()
+
         if not table == "optional":
             self.table = table
 
@@ -21,10 +21,10 @@ class Cell:
 
     def set_initial_conditions(self, value):
         if value == Cell.UNDEFINED_VALUE:
-            self.value = Cell.UNDEFINED_VALUE 
+            self.value = Cell.UNDEFINED_VALUE
             self.is_fixed = False
         else:
-            self.value = value 
+            self.value = value
             self.is_fixed = True
 
     def __is_this_my_previous_cell(self, previous_cell):
@@ -33,26 +33,26 @@ class Cell:
                 return True
             else:
                 return False
-        if self.j == previous_cell.j :
+        if self.j == previous_cell.j:
             if (self.i - previous_cell.i) == 1:
                 return True
             else:
                 return False
         if (self.j - previous_cell.j) == 1 and previous_cell.i == Cell.MAX_I:
-                return True
+            return True
 
         return false
 
     def set_previous_cell(self, previous_cell):
         if self.__is_this_my_previous_cell(previous_cell):
-            self.previous_cell = previous_cell 
+            self.previous_cell = previous_cell
         else:
-           raise Exception()
+            raise Exception()
 
     def __is_this_my_next_cell(self, next_cell):
-        if self.j == Cell.MAX_J and self.i == Cell.MAX_I and next_cell == None :
+        if self.j == Cell.MAX_J and self.i == Cell.MAX_I and next_cell == None:
             return True
-        if self.j == next_cell.j :
+        if self.j == next_cell.j:
             if (next_cell.i - self.i) == 1:
                 return True
             else:
@@ -65,9 +65,9 @@ class Cell:
 
     def set_next_cell(self, next_cell):
         if self.__is_this_my_next_cell(next_cell):
-            self.next_cell = next_cell 
+            self.next_cell = next_cell
         else:
-           raise Exception()
+            raise Exception()
 
     def is_this_value_feasible_for_row_column_and_square(self,value):
         return self.table.is_this_value_feasible_for_column_i(value, self.i) and self.table.is_this_value_feasible_for_row_j(value, self.j) and self.table.is_this_value_feasible_for_square_ij(value, self.i, self.j)
@@ -122,4 +122,3 @@ class Cell:
             self.__solve_fixed_cell()
         else:
             self.__solve_variable_cell()
-        
